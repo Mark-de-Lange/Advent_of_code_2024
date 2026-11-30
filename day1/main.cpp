@@ -11,19 +11,28 @@ std::vector<int> numbers = {
 };
 
 void sort (std::vector<int>& vctr){
-    int a;
-    for (int i : vctr){
-        a=0;
-        for (int j = i; j<= vctr.size(); i++){
-            a = (a < vctr[j] ? vctr[j] : a); 
+    int temp;
+    int lowestValue;
+    int swichPosition;
+    for (std::size_t i=0; i < vctr.size(); i++){
+        temp = vctr[i];
+        lowestValue = vctr[i];
+        swichPosition = i;
+        for (std::size_t j = i; j < vctr.size(); j++){
+            if (vctr[j] < lowestValue){
+                lowestValue = vctr[j];
+                swichPosition = j;
+
+            }
         }
-        vctr[i] = a;
+        vctr[i] = lowestValue;
+        vctr[swichPosition] = temp;
     }
 }
 
 int main(){
     sort(numbers);
-    std::cout << "Gesorteerde vector";
+    std::cout << "Gesorteerde vector: ";
     for (int number : numbers)
         std::cout << number << " ";
     std::cout << '\n';
